@@ -1,0 +1,119 @@
+# GB/T 9704-2012 党政机关公文格式 - 通用标准
+# 本文件定义公文格式的通用规格参数
+
+standard:
+  name: GB/T 9704-2012
+  full_name: 党政机关公文格式
+  publish_date: 2012-06-29
+  implement_date: 2012-07-01
+
+# 页面设置
+page:
+  size: A4
+  width_cm: 21.0
+  height_cm: 29.7
+  margin_top_cm: 3.7
+  margin_bottom_cm: 3.5
+  margin_left_cm: 2.8
+  margin_right_cm: 2.6
+
+# 字体规格
+fonts:
+  title:
+    name_cn: 方正小标宋简体
+    name_en: Times New Roman
+    size_pt: 18
+    size_name: 小二号
+    alignment: center
+  body:
+    name_cn: 仿宋_GB2312
+    name_en: Times New Roman
+    size_pt: 16
+    size_name: 三号
+    alignment: justify
+    first_line_indent_chars: 2
+  heading1:
+    name_cn: 黑体
+    size_pt: 16
+    size_name: 三号
+    format: "一、"
+    space_before_lines: 1
+  heading2:
+    name_cn: 楷体_GB2312
+    size_pt: 16
+    size_name: 三号
+    format: "（一）"
+    space_before_lines: 0.5
+  heading3:
+    name_cn: 仿宋_GB2312
+    size_pt: 16
+    size_name: 三号
+    format: "1."
+  heading4:
+    name_cn: 仿宋_GB2312
+    size_pt: 16
+    size_name: 三号
+    format: "（1）"
+
+# 行距
+line_spacing:
+  multiple: 1.25
+  rule: auto
+
+# 段落间距
+paragraph_spacing:
+  title_after_lines: 1.5
+  heading1_before_lines: 1.0
+  heading2_before_lines: 0.5
+  table_before_lines: 0.5
+  default_before_lines: 0
+  default_after_lines: 0
+
+# 结构层次序数
+heading_levels:
+  - level: 1
+    format: "一、"
+    font: 黑体
+  - level: 2
+    format: "（一）"
+    font: 楷体_GB2312
+  - level: 3
+    format: "1."
+    font: 仿宋_GB2312
+  - level: 4
+    format: "（1）"
+    font: 仿宋_GB2312
+
+# 表格
+table:
+  font: 仿宋_GB2312
+  size_pt: 16
+  alignment: center
+  space_before_lines: 0.5
+
+# 落款
+signature:
+  font: 仿宋_GB2312
+  size_pt: 16
+  alignment: right
+  unit_position: 成文日期之上
+  date_format: "YYYY年MM月DD日"
+
+# 自动规范化规则
+auto_correct:
+  fix_numbering: true
+  fix_quotes: true
+  fix_spaces: true
+  fix_heading_level: true
+  color_to_black: true
+  remove_extra_bold: true
+
+# 常用字体安装说明
+font_installation:
+  required:
+    - 仿宋_GB2312
+    - 方正小标宋简体
+    - 楷体_GB2312
+  optional:
+    - 黑体（系统自带）
+  note: WPS自带全部公文字体，使用WPS打开免安装

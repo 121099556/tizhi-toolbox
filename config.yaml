@@ -1,0 +1,149 @@
+# 体制技能工具箱 - 统一配置文件
+
+# 格式规格预设
+format:
+  # 默认使用国标 GB/T 9704-2012
+  default_preset: national_standard
+
+  presets:
+    national_standard:
+      name: 国标(GB/T 9704-2012)
+      page:
+        size: A4
+        margin_top: 3.7    # cm
+        margin_bottom: 3.5
+        margin_left: 2.8
+        margin_right: 2.6
+      title:
+        font_cn: 方正小标宋简体
+        font_en: Times New Roman
+        size: 18            # pt (小二号)
+        alignment: center
+        space_after: 1.5    # 行
+      body:
+        font_cn: 仿宋_GB2312
+        font_en: Times New Roman
+        size: 16            # pt (三号)
+        alignment: justify
+        first_line_indent: 2  # 字符
+        line_spacing: 1.25
+      heading1:  # 一、
+        font_cn: 黑体
+        size: 16
+        first_line_indent: 2
+        space_before: 1
+      heading2:  # （一）
+        font_cn: 楷体_GB2312
+        size: 16
+        first_line_indent: 2
+        space_before: 0.5
+      heading3:  # 1.
+        font_cn: 仿宋_GB2312
+        size: 16
+        first_line_indent: 2
+      heading4:  # （1）
+        font_cn: 仿宋_GB2312
+        size: 16
+        first_line_indent: 2
+      signature:
+        font_cn: 仿宋_GB2312
+        size: 16
+        alignment: right
+      table:
+        font_cn: 仿宋_GB2312
+        size: 16
+        alignment: center
+        space_before: 0.5
+
+    state_owned:
+      name: 国企通用
+      page:
+        size: A4
+        margin_top: 3.7
+        margin_bottom: 3.5
+        margin_left: 2.8
+        margin_right: 2.6
+      title:
+        font_cn: 方正小标宋简体
+        size: 18
+        alignment: center
+      body:
+        font_cn: 仿宋_GB2312
+        size: 16
+        line_spacing: 1.25
+
+# 自动规范化选项
+auto_correct:
+  fix_numbering: true       # 修正编号层级(1.1 → （一）)
+  fix_quotes: true          # 英文引号转中文引号
+  fix_spaces: true          # 清理数字/英文两侧多余空格
+  fix_heading_level: true   # 修正标题跳级
+  color_to_black: true      # 彩色文字转黑色
+  remove_extra_bold: true   # 清除多余加粗
+
+# 文种配置
+doc_types:
+  - notice      # 通知
+  - bulletin    # 通报
+  - report      # 报告
+  - request     # 请示
+  - reply       # 批复
+  - letter      # 函
+  - minutes     # 纪要
+  - decision    # 决定
+  - announcement # 通告
+  - proclamation # 公告
+  - opinion     # 意见
+  - motion      # 议案
+  - work_plan   # 工作方案
+  - work_summary # 工作总结
+  - brief       # 简报
+  - speech      # 讲话稿
+  - report_material # 汇报材料
+  - research_report # 调研报告
+  - proposal    # 倡议书
+  - public_letter # 公开信
+  - thank_letter # 感谢信
+  - policy_interpretation # 政策解读
+  - theory_comment # 理论评论
+
+# 去AI味配置
+humanizer:
+  enabled_rules:
+    - inflated_significance
+    - promotional_language
+    - superficial_ing_analysis
+    - vague_attribution
+    - formulaic_challenges
+    - ai_vocabulary
+    - copula_avoidance
+    - negative_parallelism
+    - rule_of_three
+    - synonym_cycling
+    - false_range
+    - em_dash_overuse
+    - bold_overuse
+    - inline_heading_lists
+    - emoji_overuse
+    - chatbot_artifacts
+    - knowledge_cutoff_disclaimers
+    - sycophantic_tone
+    - filler_phrases
+    - over_qualification
+    - generic_positive_conclusions
+  min_score: 40  # 最低人性化评分(满分50)
+
+# 输出配置
+output:
+  suffix: _体制工具箱
+  overwrite: false
+  preserve_original: true
+  report_format: markdown  # markdown / json / text
+
+# 检查配置
+checker:
+  strict_mode: false
+  check_format: true
+  check_content: true
+  check_relationships: true  # 行文关系检查
+  max_issues: 50
