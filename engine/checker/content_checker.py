@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from typing import List, Dict, Optional
 
 from ..writing.doc_types import DocTypeRegistry
+from ..writing.political_terms import PoliticalTermChecker
 
 
 @dataclass
@@ -69,6 +70,7 @@ class ContentChecker:
 
     def __init__(self):
         self.doc_type_registry = DocTypeRegistry()
+        self.political_checker = PoliticalTermChecker()
 
     def check_text(self, text: str, doc_type: Optional[str] = None) -> List[ContentIssue]:
         """
@@ -112,6 +114,17 @@ class ContentChecker:
 
         # 6. 数字规范检查
         issues.extend(self._check_numbers(text))
+
+        # 7. 政治表述规范检查
+        political_raw = self.political_checker.check(text)
+        for pi in political_raw:
+            issues.append(ContentIssue(
+                severity=pi.get('severity', 'warning'),
+                category=pi.get('type', '政治表述'),
+                location='位置' + str(pi.get('position', '')),
+                description='不规范表述：' + pi.get('wrong', ''),
+                suggestion='建议改为：' + pi.get('correct', '') + '。' + pi.get('note', ''),
+            ))
 
         return issues
 

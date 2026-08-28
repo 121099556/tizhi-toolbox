@@ -122,7 +122,52 @@ LEGAL_DOC_TYPES = [
     ),
 ]
 
-# 事务文书（常用9种）
+
+# 党务公文特色文种（5种，整合自 white-moonkui/government-doc-writing）
+PARTY_DOC_TYPES = [
+    DocTypeSpec(
+        code="party_work_report", name="党建工作报告", category="党务公文", relationship="上行",
+        structure=["总体情况", "主要工作及成效", "存在的主要问题", "下一步工作打算"],
+        closing="特此报告。",
+        key_points=["以习近平新时代中国特色社会主义思想为指导", "党建与业务深度融合", "履行管党治党主体责任"],
+        constraints=[],
+        confusions=[],
+    ),
+    DocTypeSpec(
+        code="democratic_life", name="民主生活会对照检查材料", category="党务公文", relationship="内部",
+        structure=["存在的主要问题", "产生问题的原因剖析", "今后努力方向和整改措施"],
+        closing="",
+        key_points=["对照方面：理论学习、政治素质、能力本领、担当作为、工作作风、廉洁自律", "问题要具体", "整改措施可操作"],
+        constraints=[],
+        confusions=["民主生活会vs组织生活会：民主生活会是领导干部，组织生活会是支部全体党员"],
+    ),
+    DocTypeSpec(
+        code="party_lecture", name="党课讲稿", category="党务公文", relationship="下行/内部",
+        structure=["引言", "主要内容", "结语号召"],
+        closing="",
+        key_points=["面向党员的理论宣讲或思想教育", "理论联系实际", "有感染力"],
+        constraints=[],
+        confusions=[],
+    ),
+    DocTypeSpec(
+        code="discipline_inspection", name="纪检监察文书", category="党务公文", relationship="下行/内部",
+        structure=["事实", "性质认定", "处理决定", "要求"],
+        closing="",
+        key_points=["通报、处分决定、廉政报告等", "事实清楚，证据确凿", "定性准确"],
+        constraints=[],
+        confusions=[],
+    ),
+    DocTypeSpec(
+        code="theme_education", name="主题教育材料", category="党务公文", relationship="内部",
+        structure=["总体要求", "目标任务", "工作安排", "组织领导", "整改台账"],
+        closing="",
+        key_points=["方案、总结、整改台账等", "紧扣主题", "学查改贯通"],
+        constraints=[],
+        confusions=[],
+    ),
+]
+
+# 事务文书（常用9种 + 扩展5种）
 PRACTICAL_DOC_TYPES = [
     DocTypeSpec(
         code="work_plan", name="工作方案", category="事务文书", relationship="内部",
@@ -207,7 +252,7 @@ class DocTypeRegistry:
 
     def __init__(self):
         self._registry: Dict[str, DocTypeSpec] = {}
-        for spec in LEGAL_DOC_TYPES + PRACTICAL_DOC_TYPES:
+        for spec in LEGAL_DOC_TYPES + PARTY_DOC_TYPES + PRACTICAL_DOC_TYPES:
             self._registry[spec.code] = spec
 
     def get(self, code: str) -> Optional[DocTypeSpec]:
